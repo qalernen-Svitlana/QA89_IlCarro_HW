@@ -7,6 +7,6 @@ def driver():
     driver = webdriver.Chrome()
     driver.maximize_window()
     driver.implicitly_wait(10)
-    driver.get("https://web.app")
+    driver.get("https://icarro-v1.netlify.app/")
     yield driver
     driver.quit()

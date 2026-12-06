@@ -4,13 +4,14 @@ from selenium.webdriver.support import expected_conditions as EC
 
 
 class LoginPage:
-    # Локаторы
-    LOGIN_LINK = (By.XPATH, "//a[contains(text(), 'Log in')]")
-    EMAIL_INPUT = (By.ID, "email")
-    PASSWORD_INPUT = (By.ID, "password")
+    # Локаторы элементов
+    LOGIN_LINK = (By.XPATH, "//a[contains(text(), 'Log in') or contains(text(), 'Sign in')]")
+    EMAIL_INPUT = (By.XPATH, "//input[@id='email' or @name='email' or @type='email']")
+    PASSWORD_INPUT = (By.XPATH, "//input[@id='password' or @name='password' or @type='password']")
     SUBMIT_BUTTON = (By.XPATH, "//button[@type='submit']")
-    OK_BUTTON = (By.XPATH, "//button[text()='Ok']")
-    LOGOUT_BUTTON = (By.XPATH, "//a[contains(text(), 'Logout') or contains(text(), 'Sign out')]")
+    OK_BUTTON = (By.XPATH, "//button[translate(normalize-space(.), 'OK', 'ok')='ok'] | "
+                           "//div[translate(normalize-space(.), 'OK', 'ok')='ok']")
+    SIGN_OUT_BUTTON = (By.XPATH, "//*[self::a or self::button or self::span or self::li][contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'sign out') or contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'logout') or contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'log out')]")
 
     def __init__(self, driver):
         self.driver = driver
@@ -42,6 +43,6 @@ class LoginPage:
         self.click_submit()
         self.confirm_popup()
 
-    def is_logout_displayed(self):
-        logout_btn = self.wait.until(EC.visibility_of_element_located(self.LOGOUT_BUTTON))
-        return logout_btn.is_displayed()
+    def is_sign_out_displayed(self):
+        sign_out_btn = self.wait.until(EC.visibility_of_element_located(self.SIGN_OUT_BUTTON))
+        return sign_out_btn.is_displayed()
